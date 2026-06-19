@@ -1,0 +1,25 @@
+{
+  "name": "legacy-gps-dashboard-cypress",
+  "version": "1.0.0",
+  "description": "Cypress POM suite for Legacy HysterTracker GPS Dashboard validation with SQL Server DB checks.",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --spec cypress/e2e/legacy-gps-dashboard/*.cy.js",
+    "cy:run:gps": "cypress run --spec cypress/e2e/legacy-gps-dashboard/gps-dashboard.cy.js",
+    "report:merge": "mochawesome-merge cypress/reports/json/*.json > cypress/reports/mochawesome.json",
+    "report:html": "marge cypress/reports/mochawesome.json --reportDir cypress/reports/html --inline",
+    "report": "npm run report:merge && npm run report:html"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^8.4.1",
+    "cypress": "^13.15.0",
+    "cypress-mochawesome-reporter": "^3.8.2",
+    "cypress-xpath": "^2.0.1",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.3.0",
+    "mochawesome-report-generator": "^6.2.0",
+    "mssql": "^10.0.2",
+    "papaparse": "^5.4.1"
+  }
+}
